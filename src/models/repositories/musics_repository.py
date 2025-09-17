@@ -26,3 +26,5 @@ class __MusicsRepository:
     
     def get_all_musics(self) -> list[Music]:
         return self.__music_list
+
+musics_repository = __MusicsRepository()

@@ -1,3 +1,6 @@
+from src.models.repositories.musics_repository import musics_repository
+from src.models.entities.music import Music
+
 
 class SongRegisterController:
     def insert(self, new_song_informations: dict) -> dict:
@@ -18,10 +21,11 @@ class SongRegisterController:
             raise ValueError("The year of the song cannot be in the future.")
     
     def __verify_if_song_already_registered(self, new_song_informations: dict) -> None:
-        pass
+        if musics_repository.find_music_by_title(new_song_informations["title"]):
+            raise ValueError("A song with this title is already registered.")
 
     def __insert_song(self, new_song_informations: dict) -> None:
-        pass
+        musics_repository.add_new_music(Music(**new_song_informations))
 
     def __format_response(self, new_song_informations: dict) -> dict:
         return {
