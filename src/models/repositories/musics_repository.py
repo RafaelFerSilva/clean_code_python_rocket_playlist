@@ -1,18 +1,18 @@
 from src.models.entities.music import Music
 
 
-class MusicsRepository:
+class __MusicsRepository:
     def __init__(self):
         self.__music_list = []
     
-    def add_music(self, music: Music):
+    def add_music(self, music: Music) -> None:
         if isinstance(music, Music):
             self.__music_list.append(music)
         else:
             raise TypeError("Expected an instance of Music")
         self.__music_list.append(music)
     
-    def remove_music(self, music: Music):
+    def remove_music(self, music: Music) -> Music:
         if music in self.__music_list:
             self.__music_list.remove(music)
         else:
@@ -24,5 +24,5 @@ class MusicsRepository:
                 return music
         raise ValueError("Music with the given title not found")
     
-    def get_all_musics(self):
+    def get_all_musics(self) -> list[Music]:
         return self.__music_list
