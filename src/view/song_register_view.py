@@ -14,8 +14,7 @@ class SongRegisterView:
 
         return new_song_informations
     
-    def __clear(self):
-        os.system("cls||clear")
+
 
     def registry_song_success(self, controller_response: dict) -> None:
         self.__clear()
@@ -28,7 +27,7 @@ class SongRegisterView:
         print(message)
     
     def registry_song_fail(self, controller_response: str) -> None:
-        self.__clear()
+        # self.__clear()
         print(f"Falha ao cadastrar a música: {controller_response["error"]}")
     
     def __clear(self):
